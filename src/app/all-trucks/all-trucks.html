@@ -1,0 +1,28 @@
+<section class="rounded-lg bg-white p-4 shadow-sm">
+	<h2 class="mb-3 text-base font-semibold text-slate-900">All Trucks</h2>
+
+	@if (!trucksResource.isLoading()){
+        <table class="min-w-full bg-white shadow-md rounded-lg overflow-hidden">
+            <thead class="bg-gray-200">
+                <tr>
+                    <th class="py-2 px-4 text-left">ID</th>
+                    <th class="py-2 px-4 text-left">Licence Plate</th>
+                    <th class="py-2 px-4 text-left">Vmax (km/h)</th>
+                    <th class="py-2 px-4 text-left">Driver Break (min)</th>
+                    <th class="py-2 px-4 text-left">Details</th>
+                </tr>
+            </thead>
+			@for (truck of trucksResource.value() ?? []; track truck.id) {
+                    <tbody>
+                        <tr class="border-b hover:bg-gray-50">
+                            <td class="py-2 px-4">{{ truck.id }}</td>
+                            <td class="py-2 px-4">{{ truck.licensePlate }}</td>
+                            <td class="py-2 px-4">{{ truck.vmax }}</td>
+                            <td class="py-2 px-4">{{ truck.driverBreak }}</td>
+                            <td><a routerLink="/trucks/{{ truck.id }}" class="bg-blue-600 text-white py-1 px-3 rounded-lg hover:bg-blue-700 transition">Details</a></td>
+                        </tr>
+                    </tbody>
+                }
+            </table>
+	}
+</section>

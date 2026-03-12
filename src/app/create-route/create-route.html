@@ -1,0 +1,35 @@
+<div class="max-w-lg mx-auto mt-10 bg-white shadow-lg rounded-xl p-8 border border-gray-200">
+  <h2 class="text-2xl font-bold text-gray-800 mb-6">Create Route</h2>
+  <form (ngSubmit)="createRoute()" class="space-y-4">
+    <div>
+      <select name="truckId" id="truckId" [(ngModel)]="TruckRoute.truckId" class="mt-1 w-full border px-4 py-2 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+        <option [value]="0">Select a Truck</option>
+
+        @for (truck of trucks; track truck.id) {
+          <option [value]="truck.id">
+            {{ truck.licensePlate }}
+          </option>
+        }
+      </select>
+    </div>
+
+    <div>
+      <label class="block font-semibold mb-1">Distance (km)</label>
+      <input type="number" name="distance" [(ngModel)]="TruckRoute.distance" class="mt-1 w-full border px-4 py-2 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"/>
+    </div>
+
+    <div>
+      <label class="block font-semibold mb-1">Break Frequency (min)</label>
+      <input type="number" name="breakFrequency" [(ngModel)]="TruckRoute.breakFrequency" class="mt-1 w-full border px-4 py-2 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"/>
+    </div>
+
+    <div>
+      <label class="block font-semibold mb-1">Date</label>
+      <input type="datetime-local" name="date" [(ngModel)]="TruckRoute.date" class="mt-1 w-full border px-4 py-2 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"/>
+    </div>
+
+    <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition">
+      Create Route
+    </button>
+  </form>
+</div>

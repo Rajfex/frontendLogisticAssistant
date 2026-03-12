@@ -1,0 +1,32 @@
+<div class="p-6 bg-gray-100 min-h-screen">
+  <h1 class="text-2xl font-bold mb-4">Truck Routes</h1>
+
+  <table class="min-w-full bg-white shadow-md rounded-lg overflow-hidden">
+    <thead class="bg-gray-200">
+      <tr>
+        <th class="py-2 px-4 text-left">ID</th>
+        <th class="py-2 px-4 text-left">Truck</th>
+        <th class="py-2 px-4 text-left">Distance (km)</th>
+        <th class="py-2 px-4 text-left">Break Frequency (min)</th>
+        <th class="py-2 px-4 text-left">Date</th>
+        <th class="py-2 px-4 text-left">Vmax</th>
+        <th class="py-2 px-4 text-left">Driver Break</th>
+        <th class="py-2 px-4 text-left">Remaining To Break</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (route of truckRoutesResource.value() ?? []; track route.id) {
+        <tr class="border-b hover:bg-gray-50">
+          <td class="py-2 px-4">{{ route.id }}</td>
+          <td class="py-2 px-4">{{ route.truck?.licensePlate || 'N/A' }}</td>
+          <td class="py-2 px-4">{{ route.distance }}</td>
+          <td class="py-2 px-4">{{ route.breakFrequency }}</td>
+          <td class="py-2 px-4">{{ route.date | date:'short' }}</td>
+          <td class="py-2 px-4">{{ route.truckVmax }}</td>
+          <td class="py-2 px-4">{{ route.truckDriverBreak }}</td>
+          <td class="py-2 px-4">{{ route.remainingToBreak | number:'1.0-2' }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
